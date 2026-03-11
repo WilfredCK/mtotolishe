@@ -1,0 +1,392 @@
+
+/* ----------------------
+   Colors and typography
+   ---------------------- */
+:root{
+  --bg: #eef7ee;           /* page background (pale green) */
+  --brand: #134a3a;        /* deep green */
+  --brand-light: #cfebe0;  /* lighter green for logo background */
+  --accent: #f0872e;       /* orange CTA */
+  --text: #123b33;         /* primary text color */
+  --muted: #375e52;        /* secondary text */
+  --cream: #fff7ef;        /* cream for get-involved */
+  --container: 1200px;
+}
+
+/* Floating Call Us Button */
+.call-us-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #25D366;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+  z-index: 9999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.call-us-btn i {
+  font-size: 20px;
+}
+
+.call-us-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(37, 211, 102, 0.6);
+}
+
+
+
+/* Basic reset and global styles */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+/* Container center */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* Header */
+.site-header{
+  padding:28px 0; background:var(--cream);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.brand-logo {
+  height: 100px;
+  width: auto;
+  margin-right: 10px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column; /* stack name and tagline */
+}
+
+.brand-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.brand-tagline {
+  font-size: 1.0rem;   /* smaller font */
+  font-weight: 400;
+  color: var(--text);  /* softer text color */
+  margin-top: 2px;
+  margin-left: 50px;
+}
+/* Nav */
+.main-nav a{
+  margin-left:22px;
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+}
+.main-nav a:hover{color:var(--brand)}
+
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  font-weight:700;
+  padding:12px 28px;
+  border-radius:999px;
+  transition:transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:var(--accent);
+  color:white;
+  border:0;
+}
+.btn-primary:hover{filter:brightness(.98); box-shadow:0 6px 18px rgba(240,135,46,0.12)}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--brand);
+  border: 2px solid var(--brand);
+  padding:10px 26px;
+}
+
+.main-nav a.active {
+  color: var(--accent);       /* Change color for active page */
+  font-weight: 700;           /* Make it bold */
+  border-bottom: 2px solid var(--accent); /* Optional underline */
+}
+
+
+/* --------------------------
+   CONTACT PAGE styles
+   -------------------------- */
+
+.contact-hero { padding:40px 0; }
+.contact-grid {
+  display:grid;
+  grid-template-columns: 1fr 380px;
+  gap:30px;
+  align-items:start;
+}
+
+.contact-info h1 {
+  font-size:clamp(1.8rem, 5vw, 2.4rem);
+  color:var(--brand);
+  margin:0 0 14px;
+}
+.contact-info h2 { margin:18px 0 8px; color:#214a42; }
+.info-list { list-style:none; padding:0; margin:0 0 12px; }
+.info-list li { margin-bottom:6px; font-size:0.95rem; }
+
+/* Form + image */
+
+/* .contact-form {
+  width:100%;
+  background:#fff;
+  border-radius:10px;
+  padding:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+} */
+
+.contact-form form {
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.contact-form img.contact-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form img.contact-img:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.3s ease; /* put transition here */
+}
+
+/* Hover effect */
+.contact-form input:hover, .contact-form img, 
+.contact-form textarea:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+
+.contact-form button {
+  margin-top:8px; width:100%;
+}
+
+/* Social Section */
+ .contact-social { padding:40px 0; text-align:center; background:var(--cream);}
+.social-icons { margin:12px 0; display:flex; gap:18px; justify-content:center; }
+.social-text { max-width:50ch; margin:12px auto; color:#214a42; }
+.contact-buttons { margin-top:14px; display:flex; gap:10px; justify-content:center; } */
+
+
+
+.social-icons a {
+  font-size: 24px;  /* size of icons */
+  margin: 0 10px;   /* spacing */
+  text-decoration: none; /* remove underline */
+}
+
+.social-icons a i {
+  color: inherit; /* allow color to come from parent link */
+}
+
+/* Brand colors */
+.social-icons a.facebook i {
+  color: #1877f2; /* Facebook blue */
+}
+.social-icons a.instagram i {
+  color: #e1306c; /* Instagram gradient/pinkish */
+}
+.social-icons a.youtube i {
+  color: #ff0000; /* YouTube red */
+}
+.social-icons a.whatsapp i {
+  color: #25D366; /* WhatsApp green */
+}
+
+/* Optional: hover effect */
+.social-icons a i:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+  transition: all 0.2s;
+}
+
+/* Footer */
+.site-footer{
+  padding:32px 0;
+  background-color: #f0872e;
+}
+
+/* ----------------------
+   RESPONSIVE STYLES
+   ---------------------- */
+
+
+/* Medium screens (tablets) */
+@media (max-width: 992px) {
+  .contact-grid {
+    grid-template-columns: 1fr; /* stack columns vertically */
+    gap: 24px;
+  }
+  .header-inner{flex-direction:column; align-items:flex-start; gap:14px}
+  
+  .contact-info, 
+  .contact-form {
+    width: 100%;
+  }
+
+  .contact-info h1 {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+  }
+
+  .contact-info h2 {
+    font-size: 1.1rem;
+  }
+
+  .contact-form img.contact-img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 576px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .main-nav a {
+    margin-left: 0;
+    margin-right: 16px;
+    font-size: 0.95rem;
+  }
+
+  .contact-info h1 {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  .contact-info h2 {
+    font-size: 1rem;
+  }
+
+  .contact-form form {
+    gap: 8px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .social-icons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+
+/* =========================
+   Scroll Animation System
+   ========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Variations */
+.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal-zoom {
+  transform: scale(0.95);
+}
+
+.reveal-left.active,
+.reveal-right.active,
+.reveal-zoom.active {
+  transform: translateX(0) scale(1);
+}
+
+.modal-content {
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
